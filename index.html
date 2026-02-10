@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fiorella • Encuesta de pedido</title>
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --card:#12121a;
+      --muted:#a7a7b7;
+      --text:#f2f2f6;
+      --accent:#d9a5b7;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(217,165,183,.20), transparent 55%),
+                  radial-gradient(900px 500px at 110% 10%, rgba(217,165,183,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:36px 18px 18px;
+      border-bottom:1px solid var(--border);
+      background: linear-gradient(to bottom, rgba(18,18,26,.92), rgba(18,18,26,.65));
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .wrap{max-width:1020px; margin:0 auto; padding:0 18px;}
+    .brand{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .title h1{margin:0; font-size:22px; letter-spacing:.2px}
+    .title p{margin:8px 0 0; color:var(--muted); line-height:1.35}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border:1px solid var(--border);
+      border-radius:999px; color:var(--muted);
+      background: rgba(255,255,255,.03);
+      font-size:13px;
+    }
+
+    main{padding:22px 0 54px;}
+    form{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    @media (min-width: 820px){
+      form{grid-template-columns: 1.05fr .95fr; align-items:start;}
+      .grid2{grid-template-columns: 1fr 1fr;}
+      .sticky{
+        position:sticky; top:110px;
+      }
+    }
+
+    .card{
+      background: rgba(18,18,26,.9);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      border-bottom:1px solid var(--border);
+      display:flex; justify-content:space-between; gap:12px; align-items:baseline;
+    }
+    .card .hd h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .card .hd span{color:var(--muted); font-size:13px}
+    .card .bd{padding:14px 16px 16px}
+    label{display:block; font-weight:600; font-size:13px; color: var(--muted); margin: 0 0 8px;}
+    input[type="text"], textarea{
+      width:100%; padding:12px 12px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius:12px;
+      color:var(--text);
+      outline:none;
+    }
+    input[type="text"]::placeholder, textarea::placeholder{color:rgba(167,167,183,.7)}
+    textarea{min-height:90px; resize: vertical}
+
+    .section{
+      padding:10px 0 0;
+    }
+    details{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.02);
+      overflow:hidden;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding:12px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:700;
+    }
+    summary::-webkit-details-marker{display:none}
+    .summary-meta{
+      color:var(--muted);
+      font-weight:600;
+      font-size:12px;
+      display:inline-flex; gap:10px; align-items:center;
+    }
+    .items{padding: 10px 10px 12px;}
+    .item{
+      display:flex; gap:12px;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid transparent;
+    }
+    .item:hover{background: rgba(255,255,255,.03); border-color: rgba(217,165,183,.18)}
+    .item input{margin-top:3px}
+    .item .txt{flex:1}
+    .item .name{
+      display:flex; justify-content:space-between; gap:12px; align-items:baseline;
+      font-weight:700;
+    }
+    .price{color: rgba(217,165,183,.95); font-weight:800; font-size:13px; white-space:nowrap}
+    .desc{margin-top:4px; color: var(--muted); font-size:13px; line-height:1.3}
+    .hint{color: var(--muted); font-size:12px; margin-top:10px; line-height:1.35}
+
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    button{
+      width:100%;
+      padding:12px 14px;
+      border:none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(217,165,183,1), rgba(217,165,183,.78));
+      color: #17131a;
+      font-weight:900;
+      cursor:pointer;
+    }
+    button:active{transform: translateY(1px)}
+    .small{
+      font-size:12px; color: var(--muted); margin-top:10px; line-height:1.35
+    }
+    .danger{
+      border-left: 3px solid rgba(217,165,183,.85);
+      padding-left: 10px;
+    }
+    .req{color: rgba(217,165,183,.95); font-weight:900}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div class="title">
+        <h1>Fiorella • Encuesta de pedido</h1>
+        <p>Selecciona <b>un plato</b> y <b>una bebida</b>. La respuesta se enviará al correo del organizador.</p>
+      </div>
+      <div class="pill" title="Esto se envía por correo usando FormSubmit">
+        ✉️ <span><b>Envío por correo</b> • Cambia <code>TU_CORREO@dominio.com</code></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <form action="https://formsubmit.co/TU_CORREO@dominio.com" method="POST">
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_subject" value="Nueva respuesta - Encuesta Fiorella">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <section class="card">
+          <div class="hd">
+            <h2>Datos</h2>
+            <span><span class="req">*</span> Obligatorio</span>
+          </div>
+          <div class="bd">
+            <div class="grid2">
+              <div>
+                <label for="nombre">Nombre completo <span class="req">*</span></label>
+                <input id="nombre" name="Nombre" type="text" placeholder="Ej: Ana Pérez" required>
+              </div>
+              <div>
+                <label for="correo">Correo (opcional)</label>
+                <input id="correo" name="Correo" type="text" placeholder="Ej: ana@correo.com">
+              </div>
+            </div>
+
+            <div class="section">
+              <label>Plato <span class="req">*</span></label>
+
+              <details open>
+                <summary>
+                  <span>Entradas</span>
+                  <span class="summary-meta">6 opciones</span>
+                </summary>
+                <div class="items">
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Champiñones rellenos x4 - 17K" required>
+                    <div class="txt">
+                      <div class="name"><span>Champiñones rellenos x4</span><span class="price">$17K</span></div>
+                      <div class="desc">Champiñones rellenos de queso de búfalo con reducción de balsámico.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Carpaccio - 27K" required>
+                    <div class="txt">
+                      <div class="name"><span>Carpaccio</span><span class="price">$27K</span></div>
+                      <div class="desc">Finos cortes de solomito, alcaparras fritas, mézclum, mayonesa de trufa y parmesano.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Nachos - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Nachos</span><span class="price">$30K</span></div>
+                      <div class="desc">Acompañados de pico de gallo, fríjol, guacamole y sour cream.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tartaletas de pollo - 23K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tartaletas de pollo</span><span class="price">$23K</span></div>
+                      <div class="desc">Canasta rellena de pollo en salsa de queso.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tartaletas de desmechada - 26K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tartaletas de desmechada</span><span class="price">$26K</span></div>
+                      <div class="desc">Canasta rellena de carne desmechada en salsa de pimentón dulce y aguacate.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Quesadillas de arequipe - 18K" required>
+                    <div class="txt">
+                      <div class="name"><span>Quesadillas de arequipe</span><span class="price">$18K</span></div>
+                      <div class="desc">Tortilla rellena de arequipe y queso.</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span>Brunch</span>
+                  <span class="summary-meta">11 opciones</span>
+                </summary>
+                <div class="items">
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas de carne desmechada - 40K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas de carne desmechada</span><span class="price">$40K</span></div>
+                      <div class="desc">Pan de masa madre con carne desmechada, aguacate en salsa de pimentón dulce y reducción de balsámico.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas de jamón serrano - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas de jamón serrano</span><span class="price">$30K</span></div>
+                      <div class="desc">Pan de masa madre con jamón serrano, guacamole, mozzarella de búfala y reducción de balsámico.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Huevos benedictos con jamón y holandesa - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Huevos benedictos con jamón y holandesa</span><span class="price">$30K</span></div>
+                      <div class="desc">Huevos pochados sobre pan brioche, con jamón y salsa holandesa.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Yoghurt, granola y frutas - 25K" required>
+                    <div class="txt">
+                      <div class="name"><span>Yoghurt, granola y frutas</span><span class="price">$25K</span></div>
+                      <div class="desc">Yogur griego, granola y frutas de temporada.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas de pollo - 38K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas de pollo</span><span class="price">$38K</span></div>
+                      <div class="desc">Pan de masa madre con pollo en salsa de queso, tocineta con parmesano y reducción de balsámico.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Huevos benedictos con tocineta y espinaca - 31K" required>
+                    <div class="txt">
+                      <div class="name"><span>Huevos benedictos con tocineta y espinaca</span><span class="price">$31K</span></div>
+                      <div class="desc">Huevos pochados sobre pan brioche, con tocineta, salsa holandesa y espinaca.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Club sándwich - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Club sándwich</span><span class="price">$30K</span></div>
+                      <div class="desc">Pan rústico, jamón, mozzarella, tajado de búfala, tomate, lechuga y tocineta.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas francesas con banano - 36K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas francesas con banano</span><span class="price">$36K</span></div>
+                      <div class="desc">Pan brioche con rodajas de banano, arequipe y helado.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas Fiorella - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas Fiorella</span><span class="price">$30K</span></div>
+                      <div class="desc">Tostadas con guacamole, tocineta y huevo.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas francesas - 29K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas francesas</span><span class="price">$29K</span></div>
+                      <div class="desc">Pan brioche con sirope y frutas.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tostadas francesas clásicas - 36K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tostadas francesas clásicas</span><span class="price">$36K</span></div>
+                      <div class="desc">Tostada francesa de pan brioche con fruta, huevo y tocineta.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Club sándwich de desmechada - 40K" required>
+                    <div class="txt">
+                      <div class="name"><span>Club sándwich de desmechada</span><span class="price">$40K</span></div>
+                      <div class="desc">Pan rústico, jamón, mozzarella, tajado de búfala, tomate, lechuga, tocineta y desmechada de res.</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span>Platos fuertes</span>
+                  <span class="summary-meta">10 opciones</span>
+                </summary>
+                <div class="items">
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Waffle con huevo y tocineta - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Waffle con huevo y tocineta</span><span class="price">$30K</span></div>
+                      <div class="desc">Wafles de sal con huevo, aguacate y tocineta.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Omelette - 36K" required>
+                    <div class="txt">
+                      <div class="name"><span>Omelette</span><span class="price">$36K</span></div>
+                      <div class="desc">Clásico omelette con tostada francesa, jamón y queso fundido.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Costilla de res - 50K" required>
+                    <div class="txt">
+                      <div class="name"><span>Costilla de res</span><span class="price">$50K</span></div>
+                      <div class="desc">Costilla de larga cocción con puré de papa y vegetales.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Pollo tocineta - 42K" required>
+                    <div class="txt">
+                      <div class="name"><span>Pollo tocineta</span><span class="price">$42K</span></div>
+                      <div class="desc">Pollo envuelto en tocineta con puré de papa, mézclum y salsa de maracuyá.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Crepe de pollo y champiñones - 40K" required>
+                    <div class="txt">
+                      <div class="name"><span>Crepe de pollo y champiñones</span><span class="price">$40K</span></div>
+                      <div class="desc">Crepe con pollo y champiñones, con balsámico.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Pollo deluxe - 42K" required>
+                    <div class="txt">
+                      <div class="name"><span>Pollo deluxe</span><span class="price">$42K</span></div>
+                      <div class="desc">Pollo apanado relleno de champiñones, con puré de papa, salsa de uchuva y mézclum.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Crepes solomito al vino - 40K" required>
+                    <div class="txt">
+                      <div class="name"><span>Crepes solomito al vino</span><span class="price">$40K</span></div>
+                      <div class="desc">Crepe de solomito en salsa de vino, acompañado de mézclum.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Crepe vegetariano - 40K" required>
+                    <div class="txt">
+                      <div class="name"><span>Crepe vegetariano</span><span class="price">$40K</span></div>
+                      <div class="desc">Crepes con zucchini, champiñones, zanahoria, pimentón, cebolla, pesto y mozzarella de búfala.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Ensalada César - 30K" required>
+                    <div class="txt">
+                      <div class="name"><span>Ensalada César</span><span class="price">$30K</span></div>
+                      <div class="desc">Aguacate, aderezo césar, crutones, mézclum y pollo.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Tacos de res o de pollo - 33K" required>
+                    <div class="txt">
+                      <div class="name"><span>Tacos de res o de pollo</span><span class="price">$33K</span></div>
+                      <div class="desc">Tortilla de maíz, pico de gallo, guacamole, mozzarella de búfala, proteína y salsa de la casa.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Pizza keto de vegetales - 45K" required>
+                    <div class="txt">
+                      <div class="name"><span>Pizza keto de vegetales</span><span class="price">$45K</span></div>
+                      <div class="desc">Masa a base de pollo, vegetales salteados y balsámico.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Pizza keto de serrano - 49K" required>
+                    <div class="txt">
+                      <div class="name"><span>Pizza keto de serrano</span><span class="price">$49K</span></div>
+                      <div class="desc">Aceitunas, jamón serrano, dátiles, almendras salteadas, queso de búfala y balsámico.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Causa de pollo - 38K" required>
+                    <div class="txt">
+                      <div class="name"><span>Causa de pollo</span><span class="price">$38K</span></div>
+                      <div class="desc">Puré de papa, trozos de pollo, aguacate fresco y salsa de la casa.</div>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Causa de res - 40K" required>
+                    <div class="txt">
+                      <div class="name"><span>Causa de res</span><span class="price">$40K</span></div>
+                      <div class="desc">Puré de papa, trozos de carne de res, aguacate fresco y salsa de la casa.</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span>Postres</span>
+                  <span class="summary-meta">5 opciones</span>
+                </summary>
+                <div class="items">
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Waffle o crepe: Frutos rojos y yogurt griego - 16K" required>
+                    <div class="txt">
+                      <div class="name"><span>Waffle o crepe: frutos rojos y yogurt griego</span><span class="price">$16K</span></div>
+                      <div class="desc">Tú eliges si deseas waffle o crepe.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Waffle o crepe: Fresa, kiwi, mango y arándanos - 16K" required>
+                    <div class="txt">
+                      <div class="name"><span>Waffle o crepe: fresa, kiwi, mango y arándanos</span><span class="price">$16K</span></div>
+                      <div class="desc">Tú eliges si deseas waffle o crepe.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Waffle o crepe: Banano Nutella - 15K" required>
+                    <div class="txt">
+                      <div class="name"><span>Waffle o crepe: banano Nutella</span><span class="price">$15K</span></div>
+                      <div class="desc">Tú eliges si deseas waffle o crepe.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Waffle o crepe: Yogurt griego y arequipe - 16K" required>
+                    <div class="txt">
+                      <div class="name"><span>Waffle o crepe: yogurt griego y arequipe</span><span class="price">$16K</span></div>
+                      <div class="desc">Tú eliges si deseas waffle o crepe.</div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <input type="radio" name="Plato" value="Helado saludable - 11K" required>
+                    <div class="txt">
+                      <div class="name"><span>Helado saludable</span><span class="price">$11K</span></div>
+                      <div class="desc">Postre tipo helado.</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="hint danger">
+                Nota: este formulario permite elegir <b>solo un</b> plato. Si quieres permitir <i>entrada + plato + postre</i>, te lo ajusto en 30 segundos.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card sticky">
+          <div class="hd">
+            <h2>Bebidas</h2>
+            <span><span class="req">*</span> Obligatorio</span>
+          </div>
+          <div class="bd">
+            <label>Bebida <span class="req">*</span></label>
+
+            <details open>
+              <summary>
+                <span>Bebidas frías</span>
+                <span class="summary-meta">varias</span>
+              </summary>
+              <div class="items">
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Hatsu - 8K" required>
+                  <div class="txt">
+                    <div class="name"><span>Hatsu</span><span class="price">$8K</span></div>
+                    <div class="desc">Bebida embotellada.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Sodas saborizadas - 15K" required>
+                  <div class="txt">
+                    <div class="name"><span>Sodas saborizadas</span><span class="price">$15K</span></div>
+                    <div class="desc">Frutos rojos • frutos amarillos • sandía • lyche • menta maracuyá • limón cardamomo • tamarindo.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Limonada de coco y cereza - 15K" required>
+                  <div class="txt">
+                    <div class="name"><span>Limonada de coco y cereza</span><span class="price">$15K</span></div>
+                    <div class="desc">Bebida fría.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Jugos naturales - 15K" required>
+                  <div class="txt">
+                    <div class="name"><span>Jugos naturales</span><span class="price">$15K</span></div>
+                    <div class="desc">Jugo natural.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Batidos - 15K" required>
+                  <div class="txt">
+                    <div class="name"><span>Batidos</span><span class="price">$15K</span></div>
+                    <div class="desc">Mango maracuyá • mandarina fresa banano • guanábana.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Té chai (frío o caliente) - 18K" required>
+                  <div class="txt">
+                    <div class="name"><span>Té chai (frío o caliente)</span><span class="price">$18K</span></div>
+                    <div class="desc">Bebida con especias.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Café de verano - 15K" required>
+                  <div class="txt">
+                    <div class="name"><span>Café de verano</span><span class="price">$15K</span></div>
+                    <div class="desc">Bebida fría de café.</div>
+                  </div>
+                </div>
+
+                <div class="item">
+                  <input type="radio" name="Bebida" value="Mimosas - 20K" required>
+                  <div class="txt">
+                    <div class="name"><span>Mimosas</span><span class="price">$20K</span></div>
+                    <div class="desc">Tradicional • tamarindo uchuva • frutos rojos • kiwi limón hierbabuena.</div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <span>Bebidas calientes</span>
+                <span class="summary-meta">9 opciones</span>
+              </summary>
+              <div class="items">
+                <div class="item"><input type="radio" name="Bebida" value="Americano - 4K" required><div class="txt"><div class="name"><span>Americano</span><span class="price">$4K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Espresso - 4.5K" required><div class="txt"><div class="name"><span>Espresso</span><span class="price">$4.5K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Aromática - 5.9K" required><div class="txt"><div class="name"><span>Aromática</span><span class="price">$5.9K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Mocaccino - 6.5K" required><div class="txt"><div class="name"><span>Mocaccino</span><span class="price">$6.5K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Capuchino - 8K" required><div class="txt"><div class="name"><span>Capuchino</span><span class="price">$8K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Capuchino vainilla - 8K" required><div class="txt"><div class="name"><span>Capuchino vainilla</span><span class="price">$8K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Milo - 10K" required><div class="txt"><div class="name"><span>Milo</span><span class="price">$10K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Chocolate - 9.5K" required><div class="txt"><div class="name"><span>Chocolate</span><span class="price">$9.5K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Chocolate marshmallow - 10K" required><div class="txt"><div class="name"><span>Chocolate marshmallow</span><span class="price">$10K</span></div></div></div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <span>Cervezas</span>
+                <span class="summary-meta">7 opciones</span>
+              </summary>
+              <div class="items">
+                <div class="item"><input type="radio" name="Bebida" value="Cerveza Reds - 9K" required><div class="txt"><div class="name"><span>Reds</span><span class="price">$9K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Cerveza Águila Light - 9.5K" required><div class="txt"><div class="name"><span>Águila Light</span><span class="price">$9.5K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Cerveza Pilsen - 8K" required><div class="txt"><div class="name"><span>Pilsen</span><span class="price">$8K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Cerveza Corona - 10K" required><div class="txt"><div class="name"><span>Corona</span><span class="price">$10K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Cerveza Club Colombia - 10K" required><div class="txt"><div class="name"><span>Club Colombia</span><span class="price">$10K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Heineken - 16K" required><div class="txt"><div class="name"><span>Heineken</span><span class="price">$16K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Costeñita - 6K" required><div class="txt"><div class="name"><span>Costeñita</span><span class="price">$6K</span></div></div></div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <span>Vinos y más</span>
+                <span class="summary-meta">9 opciones</span>
+              </summary>
+              <div class="items">
+                <div class="item"><input type="radio" name="Bebida" value="Copa de vino caliente - 25K" required><div class="txt"><div class="name"><span>Copa de vino caliente</span><span class="price">$25K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Sangrías (vino tinto o rosado) - 80K" required><div class="txt"><div class="name"><span>Sangrías (vino tinto o rosado)</span><span class="price">$80K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Tinto de verano - 25K" required><div class="txt"><div class="name"><span>Tinto de verano</span><span class="price">$25K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Copa de sangría - 25K" required><div class="txt"><div class="name"><span>Copa de sangría</span><span class="price">$25K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Torre de refajo (para 4 personas) - 10K" required><div class="txt"><div class="name"><span>Torre de refajo (para 4)</span><span class="price">$10K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Torre de mimosas (para 4 personas) - 68K" required><div class="txt"><div class="name"><span>Torre de mimosas (para 4)</span><span class="price">$68K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Torre de sangría (para 4 personas) - 80K" required><div class="txt"><div class="name"><span>Torre de sangría (para 4)</span><span class="price">$80K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="JP Chenet - 26K" required><div class="txt"><div class="name"><span>JP Chenet</span><span class="price">$26K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Ginger beer - 16K" required><div class="txt"><div class="name"><span>Ginger beer</span><span class="price">$16K</span></div></div></div>
+                <div class="item"><input type="radio" name="Bebida" value="Agua tónica - 9K" required><div class="txt"><div class="name"><span>Agua tónica</span><span class="price">$9K</span></div></div></div>
+              </div>
+            </details>
+
+            <div style="margin-top:14px;">
+              <label for="obs">Observaciones (opcional)</label>
+              <textarea id="obs" name="Observaciones" placeholder="Alergias, sin algún ingrediente, punto de cocción, etc."></textarea>
+            </div>
+
+            <button type="submit">Enviar respuesta</button>
+
+            <div class="small danger">
+              <b>Importante:</b> cambia <code>isazacorreadiego@gmail.com</code> por tu correo. La primera vez, FormSubmit normalmente te pide confirmar el correo.
+            </div>
+          </div>
+        </aside>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
